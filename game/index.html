@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERGARDEN — a golden-hour gardening game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game-root"></div>
+
+<div id="hud">
+  <div id="topbar" class="panel">
+    <span class="game-title">🌻 EMBERGARDEN</span>
+    <span id="hud-day">Spring Day 14/28</span>
+    <span id="hud-coins">🪙 1,248</span>
+    <span id="hud-level">Garden Lv 5</span>
+    <span id="hud-weather">☀ Sunny</span>
+    <span id="hud-festival">🎪 Festival in 2 days — strawberries x2</span>
+  </div>
+
+  <div id="panel-seeds" class="panel side left">
+    <div class="lbl">🌱 SEEDS</div>
+    <div id="seed-list"></div>
+    <div class="hint">Click a seed, then a bed — or press 1–5</div>
+  </div>
+
+  <div id="panel-harvest" class="panel side right">
+    <div class="lbl">🧺 HARVEST BASKET</div>
+    <div id="basket-list"></div>
+    <div id="basket-empty">Basket empty — harvest a ready crop</div>
+    <div id="hud-ready" class="ready-line">✅ 2 ready · 💧 10/12 watered</div>
+  </div>
+
+  <div id="panel-tool" class="panel">
+    <div id="tool-name">💧 WATERING CAN</div>
+    <div id="bed-label">Sunflower · Stage 4/4 — READY!</div>
+    <div class="moisture-bar"><div id="moisture-fill" class="moisture-fill wet"></div></div>
+    <div id="moisture-num">Moisture 90%</div>
+    <div class="tool-btns">
+      <button id="btn-water">💧 Water [W]</button>
+      <button id="btn-plant">🌱 Plant [P]</button>
+      <button id="btn-harvest">🌻 Harvest [H]</button>
+    </div>
+  </div>
+
+  <div id="panel-calendar" class="panel">
+    <div class="lbl">📅 SPRING — <span class="cal-note">🎪 Day 16 Festival · Day 28 season ends</span></div>
+    <div id="calendar-days"></div>
+  </div>
+
+  <button id="btn-endday" class="panel">🌙 End Day [E]</button>
+  <div id="float-layer"></div>
+</div>
+
+<div id="screen-summary" class="screen hidden">
+  <div class="summary-card">
+    <div class="summary-title" id="sum-title">🌻 DAY 14 COMPLETE</div>
+    <div class="summary-sub" id="sum-day">Day 14 complete — the garden rests</div>
+    <div class="summary-grid">
+      <div class="summary-stat"><div class="summary-num" id="sum-harvested">47</div><div class="summary-lbl">HARVESTED</div></div>
+      <div class="summary-stat"><div class="summary-num" id="sum-coins">1,248</div><div class="summary-lbl">COINS</div></div>
+      <div class="summary-stat"><div class="summary-num" id="sum-beds">12/12 PLANTED</div><div class="summary-lbl">BEDS</div></div>
+      <div class="summary-stat"><div class="summary-num" id="sum-watered">10/12 WATERED</div><div class="summary-lbl">WATERED</div></div>
+      <div class="summary-stat"><div class="summary-num" id="sum-ready">2 READY</div><div class="summary-lbl">READY NOW</div></div>
+    </div>
+    <div class="summary-next" id="sum-next">NEXT: SPRING FESTIVAL DAY 16 — strawberries x2 price</div>
+    <button id="btn-close-summary">☀ Start Day 15</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

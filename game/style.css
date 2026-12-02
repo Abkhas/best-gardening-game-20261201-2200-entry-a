@@ -1,0 +1,93 @@
+/* EMBERGARDEN — style.css. Parchment panels on the edges, beds the hero:
+   warm cream, terracotta borders, nothing covering the middle of the garden. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #f7a55c; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #2a1a12; }
+#game-root, #game-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hidden { display: none !important; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; font-size: 16px; z-index: 5; }
+.panel {
+  position: absolute;
+  background: linear-gradient(160deg, #fdf3d0 0%, #f2e2ac 60%, #e8d194 100%);
+  border: 2px solid #8a5a30; border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(106,74,40,.5), 0 4px 12px rgba(20,10,0,.35);
+  padding: 8px 12px; color: #2a1a12;
+}
+.panel .lbl { font-size: 12px; letter-spacing: 2px; color: #8a5a30; font-weight: bold; margin-bottom: 4px; }
+
+#topbar { top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; align-items: center; white-space: nowrap; font-weight: bold; font-size: 17px; }
+.game-title { color: #b4502e; letter-spacing: 1px; }
+#hud-festival { color: #a8324a; }
+
+.side { top: 76px; width: 218px; }
+.side.left { left: 10px; }
+.side.right { right: 10px; }
+.seed-row { display: flex; align-items: center; gap: 6px; width: 100%; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; font-family: inherit; font-size: 15px; cursor: pointer; pointer-events: auto; text-align: left; }
+.seed-row:hover { background: rgba(180,80,46,.12); }
+.seed-row.selected { background: #b4502e; color: #fff3d0; border-color: #7a3416; }
+.seed-icon { font-size: 18px; }
+.seed-name { flex: 1; font-weight: bold; }
+.seed-count { font-weight: bold; }
+.seed-price { color: #8a5a30; font-size: 13px; }
+.seed-row.selected .seed-price { color: #ffe9a8; }
+.hint { font-size: 12px; color: #8a5a30; margin-top: 6px; font-style: italic; }
+.basket-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: bold; padding: 3px 2px; }
+#basket-empty { font-size: 13px; color: #8a5a30; font-style: italic; }
+.ready-line { margin-top: 6px; font-size: 14px; font-weight: bold; color: #2e7d32; border-top: 1px solid rgba(138,90,48,.4); padding-top: 5px; }
+
+#panel-tool { left: 10px; bottom: 92px; width: 262px; }
+#tool-name { font-weight: bold; font-size: 16px; color: #b4502e; }
+#bed-label { font-size: 14px; margin: 3px 0 6px; }
+.moisture-bar { height: 12px; background: rgba(42,26,18,.25); border: 1px solid rgba(42,26,18,.6); border-radius: 6px; overflow: hidden; }
+.moisture-fill { height: 100%; transition: width .3s; }
+.moisture-fill.wet { background: #2e7dc2; }
+.moisture-fill.dry { background: #c07a2a; }
+#moisture-num { font-size: 13px; font-weight: bold; margin-top: 3px; }
+.tool-btns { display: flex; gap: 6px; margin-top: 7px; }
+.tool-btns button, #btn-close-summary {
+  pointer-events: auto; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: bold;
+  background: #b4502e; color: #fff3d0; border: 1px solid #7a3416; border-radius: 6px; padding: 6px 8px;
+}
+.tool-btns button:hover, #btn-close-summary:hover { background: #c85a34; }
+
+#panel-calendar { left: 50%; transform: translateX(-50%); bottom: 10px; width: 640px; text-align: center; }
+.cal-note { letter-spacing: 0; font-size: 12px; }
+#calendar-days { display: flex; gap: 3px; justify-content: center; margin-top: 4px; }
+.cal-day {
+  width: 19px; height: 22px; line-height: 22px; font-size: 12px; font-weight: bold;
+  background: rgba(255,255,255,.45); border: 1px solid rgba(138,90,48,.5); border-radius: 4px;
+}
+.cal-day.past { opacity: .45; }
+.cal-day.today { background: #b4502e; color: #fff3d0; border-color: #7a3416; transform: scale(1.15); }
+.cal-day.festival { background: #e8324a; color: #fff; }
+.cal-day.festival.today { background: #b4502e; }
+.cal-day.season-end { background: #2a1a12; color: #f2e2ac; }
+
+#btn-endday { right: 10px; bottom: 92px; pointer-events: auto; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: bold; background: #2e4a7d; color: #eaf2ff; border-color: #1d2f52; padding: 10px 16px; }
+#btn-endday:hover { background: #3a5a96; }
+
+#float-layer { position: absolute; inset: 0; overflow: hidden; }
+.float-text {
+  position: absolute; left: 50%; top: 26%; transform: translate(-50%, -50%);
+  font-size: 30px; font-weight: bold; color: #fff; text-shadow: 0 2px 0 #7a3416, 0 0 14px rgba(255,180,60,.9);
+  animation: floatUp 2.6s ease-out forwards; white-space: nowrap;
+}
+.float-text.water { color: #cfeaff; text-shadow: 0 2px 0 #1d4a7d, 0 0 14px rgba(90,168,255,.9); }
+.float-text.plant { color: #d8f5c0; text-shadow: 0 2px 0 #2e5a1e, 0 0 14px rgba(120,220,90,.9); }
+.float-text.warn { color: #ffd9c0; font-size: 22px; text-shadow: 0 2px 0 #7a3416, 0 0 10px rgba(200,60,20,.8); }
+@keyframes floatUp { 0% { opacity: 0; margin-top: 18px; } 15% { opacity: 1; } 100% { opacity: 0; margin-top: -46px; } }
+
+.screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(30,16,4,.45); z-index: 10; }
+.summary-card {
+  background: linear-gradient(160deg, #fdf3d0, #e8d194); border: 3px solid #8a5a30; border-radius: 14px;
+  padding: 26px 34px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.5); min-width: 560px;
+}
+.summary-title { font-size: 34px; font-weight: bold; color: #b4502e; letter-spacing: 2px; }
+.summary-sub { font-size: 16px; color: #8a5a30; font-style: italic; margin: 4px 0 14px; }
+.summary-grid { display: flex; gap: 18px; justify-content: center; margin: 8px 0 14px; }
+.summary-num { font-size: 40px; font-weight: bold; color: #2a1a12; line-height: 1.1; }
+.summary-lbl { font-size: 12px; letter-spacing: 2px; color: #8a5a30; font-weight: bold; }
+.summary-next { font-size: 19px; font-weight: bold; color: #a8324a; margin-bottom: 16px; }
+#btn-close-summary { font-size: 17px; padding: 10px 22px; }
